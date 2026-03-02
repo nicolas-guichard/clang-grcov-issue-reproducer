@@ -1,0 +1,27 @@
+From 39123e8b88571cf24d19731a4fe4dcb0d5809489 Mon Sep 17 00:00:00 2001
+From: Nicolas Guichard <nicolas.guichard@kdab.com>
+Date: Tue, 3 Mar 2026 00:35:13 +0100
+Subject: [PATCH] Remove use of GcovFunction::end_line
+
+---
+ src/reader.rs | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/src/reader.rs b/src/reader.rs
+index d987fef..3c7b71c 100644
+--- a/src/reader.rs
++++ b/src/reader.rs
+@@ -528,9 +528,7 @@ impl Gcno {
+             loop {
+                 let line = reader.read_u32()?;
+                 if line != 0 {
+-                    if !must_take
+-                        || (version >= 80 && (line < fun.start_line || line > fun.end_line))
+-                    {
++                    if !must_take {
+                         continue;
+                     }
+ 
+-- 
+2.52.0
+

@@ -11,6 +11,15 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
+        overlays = [
+          (
+            final: prev: {
+              grcov = prev.grcov.overrideAttrs (oldAttrs: {
+                patches = oldAttrs.patches or [] ++ [./0001-Remove-use-of-GcovFunction-end_line.patch];
+              });
+            }
+          )
+        ];
       };
 
       tests = llvmVersion: let
